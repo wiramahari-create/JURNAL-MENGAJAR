@@ -1,0 +1,765 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jurnal Mengajar Guru</title>
+<style>
+:root{--bg:#f4f6fa;--card:#fff;--ink:#1c2733;--mute:#6b7785;--line:#e2e7ee;--pri:#2457c5;--pri-ink:#fff;--ok:#1f8a4c;--okbg:#e4f5ea;--warn:#a8651a;--warnbg:#fdf0dc;--bad:#c53030;--badbg:#fde8e8;--info:#2457c5;--infobg:#e6edfb;--r:12px}
+@media(prefers-color-scheme:dark){:root{--bg:#10151c;--card:#18202a;--ink:#e6ebf1;--mute:#93a0af;--line:#2a3542;--pri:#6b95f0;--pri-ink:#0c1320;--ok:#5fcf8b;--okbg:#17321f;--warn:#e8b060;--warnbg:#3a2c14;--bad:#f08080;--badbg:#3b1a1a;--info:#8fb0f5;--infobg:#1a2742}}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+h1,h2,h3{margin:0}
+header.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 20px;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.brand h1{font-size:20px}.brand small{color:var(--mute)}
+.sync{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+nav.tabs{display:flex;gap:4px;padding:10px 20px 0;overflow-x:auto;background:var(--card);border-bottom:1px solid var(--line)}
+.tab{border:0;background:none;color:var(--mute);padding:10px 14px;font:inherit;font-weight:600;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
+.tab.on{color:var(--pri);border-color:var(--pri)}
+main{max-width:1100px;margin:0 auto;padding:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:14px}
+.btn{font:inherit;font-weight:600;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;border-radius:9px;cursor:pointer}
+.btn:hover{border-color:var(--pri)}
+.btn.primary{background:var(--pri);color:var(--pri-ink);border-color:var(--pri)}
+.btn.danger{color:var(--bad)}.btn.ghost{border-color:transparent;background:none;padding:6px 9px}
+.btn.sm{padding:5px 10px;font-size:13px}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--pri);outline-offset:-1px}
+textarea{resize:vertical}
+label,.field{display:block;font-size:13px;font-weight:600;color:var(--mute)}
+label>input,label>select,label>textarea,.field>.box{margin-top:4px;font-weight:400}
+.grid{display:grid;gap:12px;margin-bottom:12px}
+.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:720px){.g2,.g3,.g4{grid-template-columns:1fr 1fr}main{padding:12px}}
+@media(max-width:480px){.g2,.g3,.g4{grid-template-columns:1fr}}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--line);color:var(--mute);white-space:nowrap}
+.badge.ok,.st-Terlaksana{background:var(--okbg);color:var(--ok)}
+.badge.busy,.st-Direncanakan{background:var(--infobg);color:var(--info)}
+.badge.bad{background:var(--badbg);color:var(--bad)}
+.badge.warn,.st-Ditunda{background:var(--warnbg);color:var(--warn)}
+.st-Libur{background:var(--line);color:var(--mute)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.stat b{display:block;font-size:26px;line-height:1.2}.stat span{color:var(--mute);font-size:13px}
+.bar{height:9px;background:var(--line);border-radius:9px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;background:var(--pri);border-radius:9px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.spread{justify-content:space-between}
+.bab-h{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;margin-bottom:12px}
+.bab-h .sm{width:90px}.bab-h .grow{flex:1;min-width:200px}
+.tp{display:grid;grid-template-columns:70px 1fr auto auto;gap:8px;align-items:start;margin-bottom:8px}
+@media(max-width:600px){.tp{grid-template-columns:60px 1fr}.tp .badge,.tp .btn{justify-self:start}}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);white-space:nowrap}
+td small{color:var(--mute)}
+.act{white-space:nowrap}
+.toolbar{display:grid;grid-template-columns:2fr repeat(4,1fr);gap:10px;margin-bottom:12px}
+@media(max-width:800px){.toolbar{grid-template-columns:1fr 1fr}}
+.chips{display:flex;flex-direction:column;gap:6px;max-height:170px;overflow:auto;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.chips label{display:flex;gap:8px;align-items:flex-start;color:var(--ink);font-weight:400;font-size:14px}
+.chips input{width:auto;margin:3px 0 0}
+.empty{text-align:center;color:var(--mute);padding:28px 10px}
+dialog{border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);padding:0;width:min(780px,96vw);max-height:92vh}
+dialog::backdrop{background:rgba(10,16,24,.55)}
+#jForm{padding:18px;overflow:auto;max-height:92vh}
+.dlg-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;gap:8px;z-index:20}
+.t{background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:600;box-shadow:0 4px 16px rgba(0,0,0,.25)}
+.t.bad{background:var(--bad);color:#fff}
+ol.steps{padding-left:20px}ol.steps li{margin-bottom:6px}
+code,pre{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:13px}
+.hint{color:var(--mute);font-size:13px}
+#printHead{display:none}
+@media print{
+ header.top,nav.tabs,.toolbar,.act,.no-print,#toast{display:none!important}
+ body{background:#fff;color:#000}main{max-width:none;padding:0}.card{border:0;padding:0}
+ section.pane[hidden]{display:none!important}
+ #printHead{display:block;margin-bottom:12px}#printHead h2{font-size:18px}
+ th,td{border:1px solid #999;font-size:11px}
+}
+[hidden]{display:none!important}
+.po{display:none}
+.h{cursor:grab;color:var(--mute);user-select:none;width:28px;text-align:center;font-weight:700}
+tr.over td{border-top:3px solid var(--pri)}
+tr.dragging{opacity:.4}
+#rBody input,#rBody select{padding:6px 8px}
+#rBody td:nth-child(3) input{width:130px}
+#rBody td:nth-child(5) select{width:64px}
+.seg{display:inline-flex;gap:4px}
+.seg button{width:34px;height:30px;border:1px solid var(--line);background:var(--bg);color:var(--mute);border-radius:7px;font-weight:700;cursor:pointer;font:inherit;font-weight:700}
+.seg .on.cH{background:var(--okbg);color:var(--ok);border-color:var(--ok)}
+.seg .on.cS{background:var(--infobg);color:var(--info);border-color:var(--info)}
+.seg .on.cI{background:var(--warnbg);color:var(--warn);border-color:var(--warn)}
+.seg .on.cA{background:var(--badbg);color:var(--bad);border-color:var(--bad)}
+.ab{display:flex;align-items:center;gap:10px;padding:5px 4px;border-bottom:1px solid var(--line)}
+.ab:last-child{border-bottom:0}
+.ab .no{width:26px;color:var(--mute);font-size:13px}.ab .nm{flex:1;min-width:0;font-size:14px;color:var(--ink);font-weight:400}
+#absenBox{max-height:300px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:4px 8px;background:var(--card)}
+.rk{border-collapse:separate;border-spacing:0;width:auto}
+.rk th,.rk td{text-align:center;padding:6px 9px;white-space:nowrap}
+.rk td.nm,.rk th.nm{text-align:left;position:sticky;left:0;background:var(--card);z-index:1}
+.cell{cursor:pointer;font-weight:700;user-select:none}
+.cell:hover{background:var(--bg)}
+.cell.cH{color:var(--ok)}.cell.cS{color:var(--info)}.cell.cI{color:var(--warn)}.cell.cA{color:var(--bad)}
+#impPrev table{font-size:13px}
+@media print{
+ .po{display:block;margin-bottom:10px}.po h2{font-size:18px}
+ .h{display:none}
+ #rBody input,#rBody select{border:0;background:none;appearance:none;padding:0}
+ .rk td.nm,.rk th.nm{position:static}
+}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="brand"><h1>📒 Jurnal Mengajar</h1><small id="subtitle">Belum ada identitas</small></div>
+ <div class="sync no-print">
+  <span id="syncBadge" class="badge">Lokal saja</span>
+  <button class="btn primary" id="btnPush">⬆ Simpan ke Sheet</button>
+  <button class="btn" id="btnPull">⬇ Muat dari Sheet</button>
+ </div>
+</header>
+<nav class="tabs">
+ <button class="tab" data-tab="dash">Dasbor</button>
+ <button class="tab" data-tab="ident">Identitas</button>
+ <button class="tab" data-tab="bab">Bab &amp; TP</button>
+ <button class="tab" data-tab="siswa">Siswa &amp; Kehadiran</button>
+ <button class="tab" data-tab="jurnal">Jurnal Harian</button>
+ <button class="tab" data-tab="sync">Sinkronisasi &amp; Data</button>
+</nav>
+<main>
+
+<section class="pane" id="tab-dash" hidden>
+ <div class="stats" id="stats"></div>
+ <div class="card"><h3 style="margin-bottom:10px">Progres per Bab</h3><div id="progress"></div></div>
+ <div class="card"><h3 style="margin-bottom:10px">Entri Terbaru</h3><div id="recent"></div></div>
+</section>
+
+<section class="pane" id="tab-ident" hidden>
+ <div class="card">
+  <h3 style="margin-bottom:12px">Identitas Jurnal</h3>
+  <div class="grid g2">
+   <label>Satuan Pendidikan<input data-ident="sekolah" placeholder="mis. SMA Negeri 1 ..."></label>
+   <label>Nama Guru<input data-ident="guru"></label>
+   <label>NIP<input data-ident="nip"></label>
+   <label>Mata Pelajaran<input data-ident="mapel" placeholder="mis. Bahasa Inggris"></label>
+   <label>Kelas (pisahkan dengan koma)<input data-ident="kelas" placeholder="mis. X-1, X-2, XI-3"></label>
+   <label>Fase<input data-ident="fase" placeholder="mis. E"></label>
+   <label>Semester<select data-ident="semester"><option>Ganjil</option><option>Genap</option></select></label>
+   <label>Tahun Ajaran<input data-ident="tahunAjaran" placeholder="mis. 2026/2027"></label>
+   <label>Kepala Sekolah<input data-ident="kepsek"></label>
+   <label>NIP Kepala Sekolah<input data-ident="nipKepsek"></label>
+  </div>
+  <p class="hint">Perubahan tersimpan otomatis di browser. Tekan “Simpan ke Sheet” untuk mengirim ke Google Sheets.</p>
+ </div>
+</section>
+
+<section class="pane" id="tab-bab" hidden>
+ <div class="row spread" style="margin-bottom:12px">
+  <div><h3>Bab &amp; Tujuan Pembelajaran (TP)</h3><span class="hint">Tambah/kurangi Bab dan TP sesuai kurikulum Anda.</span></div>
+  <button class="btn primary" id="addBab">+ Tambah Bab</button>
+ </div>
+ <div id="babList"></div>
+</section>
+
+<section class="pane" id="tab-siswa" hidden>
+ <div class="po" id="printSiswa"></div>
+ <div class="row spread no-print" style="margin-bottom:12px">
+  <div><h3>Siswa &amp; Kehadiran</h3><span class="hint">Kelola daftar siswa per kelas. Kehadiran dicatat di setiap entri Jurnal Harian.</span></div>
+  <div class="row"><select id="sKelas" style="width:auto"></select><button class="btn sm" id="sAddKelas">+ Kelas</button></div>
+ </div>
+ <div class="row no-print" id="sView" style="margin-bottom:12px">
+  <button class="btn sm" data-v="daftar">Daftar Siswa</button>
+  <button class="btn sm" data-v="rekap">Rekap Kehadiran</button>
+ </div>
+
+ <div class="card" id="sDaftar">
+  <div class="row spread no-print" style="margin-bottom:10px">
+   <div class="row"><button class="btn primary sm" id="btnSAdd">+ Tambah Siswa</button><button class="btn sm" id="btnImport">⬆ Import (Excel / Word / tempel)</button></div>
+   <div class="row"><button class="btn sm" id="btnSPrint">🖨 Cetak</button><button class="btn danger sm" id="btnSClear">Hapus semua</button></div>
+  </div>
+  <div class="tablewrap"><table>
+   <thead><tr><th></th><th>No</th><th>NIS</th><th>Nama Siswa</th><th>L/P</th><th class="act"></th></tr></thead>
+   <tbody id="rBody"></tbody>
+  </table></div>
+  <div class="hint" id="rCount" style="margin-top:8px"></div>
+  <div class="hint no-print">Geser urutan: seret ikon ⋮⋮ atau pakai tombol ▲▼. Tekan Enter di kolom nama untuk menambah baris baru di bawahnya.</div>
+ </div>
+
+ <div class="card" id="sRekap" hidden>
+  <div class="row spread no-print" style="margin-bottom:10px"><span class="hint">H=Hadir · S=Sakit · I=Izin · A=Alpa. Klik sebuah sel untuk mengubah (H→S→I→A).</span><button class="btn sm" id="btnRPrint">🖨 Cetak</button></div>
+  <div class="tablewrap" id="rWrap"></div>
+ </div>
+</section>
+
+<section class="pane" id="tab-jurnal" hidden>
+ <div id="printHead"></div>
+ <div class="row spread no-print" style="margin-bottom:12px">
+  <h3>Jurnal Harian</h3>
+  <div class="row"><button class="btn" id="btnPrint">🖨 Cetak</button><button class="btn primary" id="addJ">+ Entri Jurnal</button></div>
+ </div>
+ <div class="toolbar">
+  <input id="qText" placeholder="Cari materi / kegiatan / refleksi…">
+  <select id="qBab"></select>
+  <select id="qKelas"></select>
+  <select id="qStatus"></select>
+  <input type="month" id="qBulan" title="Filter bulan">
+ </div>
+ <div class="card"><div class="tablewrap"><table>
+  <thead><tr><th>Tanggal</th><th>Kelas</th><th>Bab &amp; TP</th><th>Materi / Kegiatan</th><th>Hadir</th><th>Status</th><th class="act"></th></tr></thead>
+  <tbody id="jBody"></tbody>
+ </table></div><div class="hint" id="jCount" style="margin-top:8px"></div></div>
+</section>
+
+<section class="pane" id="tab-sync" hidden>
+ <div class="card">
+  <h3 style="margin-bottom:10px">Sambungan Google Sheets</h3>
+  <div class="grid g2">
+   <label>URL Web App (Apps Script)<input id="cfgUrl" placeholder="https://script.google.com/macros/s/.../exec"></label>
+   <label>Kata sandi (TOKEN di Code.gs)<input id="cfgToken" type="password" autocomplete="off"></label>
+  </div>
+  <label class="row" style="margin-bottom:12px"><input type="checkbox" id="cfgAuto" style="width:auto"> Sinkron otomatis 3 detik setelah ada perubahan</label>
+  <div class="row"><button class="btn primary" id="cfgSave">Simpan pengaturan</button><button class="btn" id="cfgTest">Tes koneksi</button></div>
+  <h3 style="margin:18px 0 8px">Cara menyambungkan</h3>
+  <ol class="steps">
+   <li>Buat Google Sheets kosong di Google Drive Anda (mis. “Jurnal Mengajar 2026”).</li>
+   <li>Di Sheets: <b>Ekstensi → Apps Script</b>. Hapus isi default, tempel seluruh isi file <code>Code.gs</code>, ganti <code>TOKEN</code> dengan kata sandi pilihan Anda, lalu simpan.</li>
+   <li>Klik <b>Terapkan → Deployment baru → Jenis: Aplikasi web</b>. Jalankan sebagai: <b>Saya</b>. Yang memiliki akses: <b>Siapa saja</b>. Setujui izin akses yang diminta.</li>
+   <li>Salin URL yang berakhiran <code>/exec</code> ke kolom di atas, isi kata sandi yang sama, klik <b>Simpan pengaturan</b> lalu <b>Tes koneksi</b>.</li>
+   <li>Gunakan <b>Simpan ke Sheet</b> (atau aktifkan sinkron otomatis). Sheet akan berisi tab <i>Ringkasan, Rekap Kehadiran, Identitas, Bab, TP, Siswa, Jurnal, Absensi</i>.</li>
+  </ol>
+  <p class="hint">Jika Anda mengubah Code.gs di kemudian hari, buat <b>Deployment baru</b> / kelola deployment ke versi baru agar perubahan berlaku.</p>
+ </div>
+ <div class="card">
+  <h3 style="margin-bottom:10px">Cadangan &amp; Data</h3>
+  <div class="row">
+   <button class="btn" id="btnExport">⬇ Ekspor cadangan (JSON)</button>
+   <label class="btn" style="margin:0">⬆ Impor cadangan<input type="file" id="fileImport" accept=".json" hidden></label>
+   <button class="btn" id="btnSample">Muat contoh data</button>
+   <button class="btn danger" id="btnReset">Hapus semua data lokal</button>
+  </div>
+ </div>
+</section>
+</main>
+
+<dialog id="dlg">
+<form id="jForm" autocomplete="off">
+ <div class="dlg-h"><h3 id="dlgTitle">Entri Jurnal</h3><button type="button" class="btn ghost" data-close>✕</button></div>
+ <div class="grid g4">
+  <label>Tanggal<input type="date" name="tanggal" required></label>
+  <label>Kelas<input name="kelas" list="kelasList" placeholder="mis. X-1"></label>
+  <label>Jam ke-<input name="jamKe" placeholder="mis. 1-2"></label>
+  <label>Jumlah JP<input type="number" name="jp" min="0"></label>
+ </div>
+ <div class="grid g2">
+  <label>Bab<select name="babId" id="fBab"></select></label>
+  <label>Status<select name="status"></select></label>
+ </div>
+ <div class="field" style="margin-bottom:12px">Tujuan Pembelajaran (TP) yang dicapai<div class="box chips" id="fTp"></div></div>
+ <div class="grid"><label>Materi / Topik<textarea name="materi" rows="2"></textarea></label></div>
+ <div class="grid g3">
+  <label>Kegiatan Pendahuluan<textarea name="pendahuluan" rows="3"></textarea></label>
+  <label>Kegiatan Inti<textarea name="inti" rows="3"></textarea></label>
+  <label>Kegiatan Penutup<textarea name="penutup" rows="3"></textarea></label>
+ </div>
+ <div class="grid g2">
+  <label>Metode / Model Pembelajaran<input name="metode" placeholder="mis. Project Based Learning"></label>
+  <label>Media / Sumber Belajar<input name="media"></label>
+ </div>
+ <div class="field" style="margin-bottom:12px">
+  <div class="row spread"><span>Daftar Hadir Siswa <small class="hint">(H=Hadir · S=Sakit · I=Izin · A=Alpa)</small></span>
+   <span id="absenTools"><button type="button" class="btn sm" id="absAll">Semua Hadir</button></span></div>
+  <div class="box" id="absenBox"></div>
+ </div>
+ <div class="grid g4" id="cntGrid">
+  <label>Hadir<input type="number" name="hadir" min="0"></label>
+  <label>Sakit<input type="number" name="sakit" min="0"></label>
+  <label>Izin<input type="number" name="izin" min="0"></label>
+  <label>Alpa<input type="number" name="alpa" min="0"></label>
+ </div>
+ <div class="grid"><label>Refleksi / Catatan<textarea name="refleksi" rows="3"></textarea></label></div>
+ <div class="row spread"><button type="button" class="btn danger" id="jDelete" hidden>Hapus</button><span></span>
+  <div class="row"><button type="button" class="btn" data-close>Batal</button><button class="btn primary" type="submit">Simpan Entri</button></div></div>
+</form>
+</dialog>
+<dialog id="dlgImp"><div style="padding:18px;overflow:auto;max-height:92vh">
+ <div class="dlg-h"><h3>Import Daftar Siswa</h3><button type="button" class="btn ghost" data-closeimp>✕</button></div>
+ <div class="grid g2">
+  <label>1. File Excel (.xlsx), Word (.docx) atau CSV<input type="file" id="impFile" accept=".xlsx,.xlsm,.docx,.csv,.txt,.xls,.doc"></label>
+  <label>atau tempel daftar (satu siswa per baris)<textarea id="impText" rows="4" placeholder="Budi Santoso	12345	L&#10;Siti Aminah	12346	P"></textarea></label>
+ </div>
+ <div class="grid g3">
+  <label>2. Masukkan ke kelas<input id="impKelas" list="kelasList" placeholder="mis. X-1"></label>
+  <label>Mode<select id="impMode"><option value="add">Tambahkan ke daftar yang ada</option><option value="replace">Ganti seluruh daftar kelas ini</option></select></label>
+  <div class="field">Belum punya file?<div class="box"><button type="button" class="btn sm" id="btnTpl">⬇ Unduh template Excel</button></div></div>
+ </div>
+ <p class="hint">Kolom yang dikenali: <b>Nama</b> (wajib), <b>NIS</b>, <b>L/P</b>. Header boleh ada atau tidak. Dari Word: tabel atau satu nama per baris. Ganti baris contoh di template dengan data siswa Anda.</p>
+ <div id="impPrev" class="hint" style="margin-bottom:12px"></div>
+ <div class="row spread"><span></span><div class="row"><button type="button" class="btn" data-closeimp>Batal</button><button type="button" class="btn primary" id="impGo" disabled>Import</button></div></div>
+</div></dialog>
+<datalist id="kelasList"></datalist>
+<div id="toast"></div>
+
+<script>
+const STORE='jurnal-mengajar:v1', CFG='jurnal-mengajar:sync', TABKEY='jurnal-mengajar:tab';
+const HARI=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+const STATUS=['Terlaksana','Direncanakan','Ditunda','Libur'];
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const uid=()=>Math.random().toString(36).slice(2,10);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>Number(v)||0;
+const blank=()=>({identitas:{sekolah:'',guru:'',nip:'',mapel:'',kelas:'',fase:'',semester:'Ganjil',tahunAjaran:'',kepsek:'',nipKepsek:''},bab:[],tp:[],jurnal:[],siswa:[],updatedAt:0});
+function normalize(s){const b=blank();return {...b,...s,identitas:{...b.identitas,...(s&&s.identitas)},bab:(s&&s.bab)||[],tp:(s&&s.tp)||[],jurnal:(s&&s.jurnal)||[],siswa:(s&&s.siswa)||[]}}
+let S=(()=>{try{const s=JSON.parse(localStorage.getItem(STORE));if(s&&s.identitas)return normalize(s)}catch(e){}return blank()})();
+let dirty=false, syncing=false, lastSync=null, timer=null, editingId=null, curTp=new Set();
+
+const cfg=()=>{try{return {url:'',token:'',auto:false,...JSON.parse(localStorage.getItem(CFG))}}catch(e){return {url:'',token:'',auto:false}}};
+const pad=n=>String(n).padStart(2,'0');
+const todayStr=()=>{const d=new Date();return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`};
+const dateObj=t=>new Date(t+'T00:00:00');
+const fmtDate=t=>t?dateObj(t).toLocaleDateString('id-ID',{weekday:'short',day:'numeric',month:'short',year:'numeric'}):'';
+const kelasList=()=>S.identitas.kelas.split(',').map(x=>x.trim()).filter(Boolean);
+const babSorted=()=>[...S.bab].sort((a,b)=>num(a.no)-num(b.no));
+const tpOf=babId=>S.tp.filter(t=>t.babId===babId).sort((a,b)=>String(a.kode).localeCompare(String(b.kode),undefined,{numeric:true}));
+const done=()=>S.jurnal.filter(j=>j.status==='Terlaksana');
+const tpCount=id=>done().filter(j=>(j.tpIds||[]).includes(id)).length;
+
+/* ---------- persist, toast, badge ---------- */
+function persist(){S.updatedAt=Date.now();localStorage.setItem(STORE,JSON.stringify(S));dirty=true;badge();if(cfg().auto&&cfg().url){clearTimeout(timer);timer=setTimeout(()=>push(false),3000)}}
+function toast(msg,cls=''){const d=document.createElement('div');d.className='t '+cls;d.textContent=msg;$('#toast').append(d);setTimeout(()=>d.remove(),3500)}
+function badge(txt,cls){const b=$('#syncBadge');
+ if(!txt){const c=cfg(); if(!c.url){txt='Lokal saja';cls=''} else if(dirty){txt='Belum disinkronkan';cls='warn'} else {txt='Tersinkron'+(lastSync?' '+pad(lastSync.getHours())+':'+pad(lastSync.getMinutes()):'');cls='ok'}}
+ b.textContent=txt;b.className='badge '+(cls||'')}
+function updSub(){const i=S.identitas;const p=[i.mapel,i.guru,[i.semester,i.tahunAjaran].filter(Boolean).join(' ')].filter(Boolean);$('#subtitle').textContent=p.length?p.join(' · '):'Isi identitas di tab “Identitas”'}
+
+/* ---------- tabs ---------- */
+const TABS={dash:renderDash,ident:renderIdent,bab:renderBab,siswa:renderSiswa,jurnal:renderJurnal,sync:renderSync};
+function show(t){$$('.tab').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));$$('section.pane').forEach(s=>s.hidden=s.id!=='tab-'+t);TABS[t]();localStorage.setItem(TABKEY,t)}
+$$('.tab').forEach(b=>b.onclick=()=>show(b.dataset.tab));
+function refresh(){show(localStorage.getItem(TABKEY)||'dash');updSub();updKelasDL()}
+
+/* ---------- dasbor ---------- */
+function renderDash(){
+ const d=done(); const tpDone=S.tp.filter(t=>tpCount(t.id)>0).length;
+ let h=0,tot=0;d.forEach(j=>{h+=num(j.hadir);tot+=num(j.hadir)+num(j.sakit)+num(j.izin)+num(j.alpa)});
+ const jpD=d.reduce((a,j)=>a+num(j.jp),0), jpT=S.bab.reduce((a,b)=>a+num(b.jp),0);
+ $('#stats').innerHTML=[
+  [d.length,'Pertemuan terlaksana'],[`${tpDone}/${S.tp.length}`,'TP sudah diajarkan'],[`${jpD}${jpT?'/'+jpT:''}`,'JP terlaksana'],
+  [tot?Math.round(h/tot*100)+'%':'–','Rata-rata kehadiran'],[S.jurnal.filter(j=>j.status==='Direncanakan').length,'Pertemuan direncanakan'],[S.siswa.length,'Siswa terdata']
+ ].map(([v,l])=>`<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('');
+ const bs=babSorted();
+ $('#progress').innerHTML=bs.length?bs.map(b=>{
+  const tps=tpOf(b.id),c=tps.filter(t=>tpCount(t.id)>0).length;
+  const jp=d.filter(j=>j.babId===b.id).reduce((a,j)=>a+num(j.jp),0), n=d.filter(j=>j.babId===b.id).length;
+  const pct=tps.length?Math.round(c/tps.length*100):(num(b.jp)?Math.min(100,Math.round(jp/b.jp*100)):0);
+  return `<div style="margin-bottom:14px"><div class="row spread"><b>Bab ${esc(b.no)} — ${esc(b.judul||'(tanpa judul)')}</b><span class="badge ${pct==100?'ok':''}">${pct}%</span></div>
+  <div class="bar"><i style="width:${pct}%"></i></div><span class="hint">TP ${c}/${tps.length} · ${n} pertemuan · JP ${jp}${b.jp?'/'+b.jp:''}</span></div>`}).join(''):'<div class="empty">Belum ada Bab. Tambahkan di tab “Bab &amp; TP”.</div>';
+ const rc=[...S.jurnal].sort((a,b)=>b.tanggal.localeCompare(a.tanggal)).slice(0,5);
+ $('#recent').innerHTML=rc.length?rc.map(j=>{const b=S.bab.find(x=>x.id===j.babId);return `<div class="row spread" style="padding:7px 0;border-bottom:1px solid var(--line)"><span><b>${fmtDate(j.tanggal)}</b> · ${esc(j.kelas)} · ${esc(j.materi||'—')}${b?` <small class="hint">(Bab ${esc(b.no)})</small>`:''}</span><span class="badge st-${j.status}">${j.status}</span></div>`}).join(''):'<div class="empty">Belum ada entri jurnal.</div>';
+}
+
+/* ---------- identitas ---------- */
+function renderIdent(){$$('[data-ident]').forEach(el=>el.value=S.identitas[el.dataset.ident]??'')}
+$('#tab-ident').addEventListener('input',e=>{const k=e.target.dataset.ident;if(k){S.identitas[k]=e.target.value;persist();updSub();updKelasDL()}});
+
+/* ---------- bab & tp ---------- */
+function tpRow(t){const n=tpCount(t.id);return `<div class="tp" data-tp="${t.id}"><input data-f="kode" value="${esc(t.kode)}" placeholder="Kode" title="Kode TP"><textarea data-f="deskripsi" rows="2" placeholder="Tujuan pembelajaran…">${esc(t.deskripsi)}</textarea><span class="badge ${n?'ok':''}">${n?n+'× diajarkan':'Belum'}</span><button class="btn ghost" data-act="delTp" title="Hapus TP">✕</button></div>`}
+function renderBab(){
+ const bs=babSorted();
+ $('#babList').innerHTML=bs.length?bs.map(b=>`<div class="card" data-bab="${b.id}">
+  <div class="bab-h"><label class="sm">No<input type="number" data-f="no" value="${esc(b.no)}"></label>
+  <label class="grow">Judul Bab / Materi Pokok<input data-f="judul" value="${esc(b.judul)}" placeholder="mis. Introducing Myself"></label>
+  <label class="sm">Alokasi JP<input type="number" data-f="jp" value="${esc(b.jp)}"></label>
+  <button class="btn danger sm" data-act="delBab">Hapus Bab</button></div>
+  <div>${tpOf(b.id).map(tpRow).join('')}</div>
+  <button class="btn sm" data-act="addTp">+ Tambah TP</button></div>`).join(''):'<div class="card empty">Belum ada Bab. Klik “+ Tambah Bab”.</div>';
+}
+$('#addBab').onclick=()=>{const n=S.bab.reduce((m,b)=>Math.max(m,num(b.no)),0)+1;S.bab.push({id:uid(),no:n,judul:'',jp:0});persist();renderBab();const l=$$('#babList [data-f="judul"]');l[l.length-1]?.focus()};
+$('#babList').addEventListener('input',e=>{const t=e.target,f=t.dataset.f;if(!f)return;
+ const tr=t.closest('[data-tp]'),bc=t.closest('[data-bab]');
+ if(tr){const o=S.tp.find(x=>x.id===tr.dataset.tp);if(o)o[f]=t.value}
+ else if(bc){const o=S.bab.find(x=>x.id===bc.dataset.bab);if(o)o[f]=(f==='no'||f==='jp')?num(t.value):t.value}
+ persist()});
+$('#babList').addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(!a)return;
+ const bc=a.closest('[data-bab]'),bid=bc.dataset.bab,b=S.bab.find(x=>x.id===bid);
+ if(a.dataset.act==='addTp'){const n=tpOf(bid).length+1;S.tp.push({id:uid(),babId:bid,kode:`${b.no}.${n}`,deskripsi:''});persist();renderBab();const l=$$(`[data-bab="${bid}"] textarea`);l[l.length-1]?.focus()}
+ if(a.dataset.act==='delTp'){const id=a.closest('[data-tp]').dataset.tp;if(confirm('Hapus TP ini?')){S.tp=S.tp.filter(t=>t.id!==id);S.jurnal.forEach(j=>j.tpIds=(j.tpIds||[]).filter(x=>x!==id));persist();renderBab()}}
+ if(a.dataset.act==='delBab'){const n=S.jurnal.filter(j=>j.babId===bid).length;if(confirm(`Hapus Bab ini beserta TP-nya?${n?`\n${n} entri jurnal terkait tidak dihapus, hanya dilepas dari Bab.`:''}`)){const ids=new Set(tpOf(bid).map(t=>t.id));S.tp=S.tp.filter(t=>t.babId!==bid);S.bab=S.bab.filter(x=>x.id!==bid);S.jurnal.forEach(j=>{if(j.babId===bid)j.babId='';j.tpIds=(j.tpIds||[]).filter(x=>!ids.has(x))});persist();renderBab()}}
+});
+
+/* ---------- jurnal ---------- */
+function fillSel(sel,first,opts){const v=sel.value;sel.innerHTML=`<option value="">${first}</option>`+opts.map(([v,l])=>`<option value="${esc(v)}">${esc(l)}</option>`).join('');sel.value=v}
+function renderJurnal(){
+ fillSel($('#qBab'),'Semua Bab',babSorted().map(b=>[b.id,`Bab ${b.no} — ${b.judul}`]));
+ const ks=[...new Set([...kelasList(),...S.jurnal.map(j=>j.kelas).filter(Boolean)])];
+ fillSel($('#qKelas'),'Semua Kelas',ks.map(k=>[k,k]));
+ fillSel($('#qStatus'),'Semua Status',STATUS.map(s=>[s,s]));
+ const i=S.identitas;
+ $('#printHead').innerHTML=`<h2>JURNAL MENGAJAR GURU</h2><div>${esc(i.sekolah)}</div><div>Mata Pelajaran: ${esc(i.mapel)} · Guru: ${esc(i.guru)}${i.nip?' (NIP '+esc(i.nip)+')':''}</div><div>Semester ${esc(i.semester)} · TA ${esc(i.tahunAjaran)}${i.fase?' · Fase '+esc(i.fase):''}</div>`;
+ renderList();
+}
+function renderList(){
+ const q=$('#qText').value.toLowerCase(),fb=$('#qBab').value,fk=$('#qKelas').value,fs=$('#qStatus').value,fm=$('#qBulan').value;
+ const L=S.jurnal.filter(j=>(!fb||j.babId===fb)&&(!fk||j.kelas===fk)&&(!fs||j.status===fs)&&(!fm||j.tanggal.startsWith(fm))&&
+  (!q||[j.materi,j.pendahuluan,j.inti,j.penutup,j.refleksi,j.metode].join(' ').toLowerCase().includes(q)))
+  .sort((a,b)=>b.tanggal.localeCompare(a.tanggal)||String(a.jamKe).localeCompare(String(b.jamKe)));
+ $('#jBody').innerHTML=L.length?L.map(j=>{
+  const b=S.bab.find(x=>x.id===j.babId),tps=(j.tpIds||[]).map(id=>S.tp.find(t=>t.id===id)).filter(Boolean);
+  const tot=num(j.hadir)+num(j.sakit)+num(j.izin)+num(j.alpa);
+  const kg=[j.pendahuluan&&'Pend: '+j.pendahuluan,j.inti&&'Inti: '+j.inti,j.penutup&&'Penutup: '+j.penutup].filter(Boolean).join(' | ');
+  return `<tr data-id="${j.id}"><td><b>${esc(fmtDate(j.tanggal))}</b></td>
+  <td>${esc(j.kelas)}<br><small>${j.jamKe?'Jam '+esc(j.jamKe)+' · ':''}${num(j.jp)} JP</small></td>
+  <td>${b?`<b>Bab ${esc(b.no)}</b> ${esc(b.judul)}`:'<small>—</small>'}<br><small>${tps.map(t=>esc(t.kode)).join(', ')}</small></td>
+  <td>${esc(j.materi||'')}${kg?`<br><small>${esc(kg.length>160?kg.slice(0,160)+'…':kg)}</small>`:''}</td>
+  <td>${tot?`${num(j.hadir)}/${tot}`:'–'}</td><td><span class="badge st-${j.status}">${j.status}</span></td>
+  <td class="act"><button class="btn sm" data-act="edit">Ubah</button> <button class="btn sm" data-act="dup" title="Duplikat">⧉</button></td></tr>`}).join(''):'<tr><td colspan="7" class="empty">Belum ada entri yang cocok.</td></tr>';
+ $('#jCount').textContent=`${L.length} dari ${S.jurnal.length} entri`;
+}
+['input','change'].forEach(ev=>$('.toolbar').addEventListener(ev,renderList));
+$('#btnPrint').onclick=()=>window.print();
+$('#jBody').addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(!a)return;const id=a.closest('tr').dataset.id;
+ if(a.dataset.act==='edit')openEntry(id);
+ if(a.dataset.act==='dup'){const o=S.jurnal.find(j=>j.id===id);openEntry(null,{...o,id:null,tanggal:todayStr(),status:'Direncanakan',refleksi:'',hadir:'',sakit:'',izin:'',alpa:'',absen:{}})}});
+$('#addJ').onclick=()=>openEntry(null);
+
+function renderTpBoxes(){
+ const b=$('#fBab').value,tps=b?tpOf(b):[];
+ $('#fTp').innerHTML=b?(tps.length?tps.map(t=>`<label><input type="checkbox" value="${t.id}" ${curTp.has(t.id)?'checked':''}><span><b>${esc(t.kode)}</b> ${esc(t.deskripsi)}</span></label>`).join(''):'<span class="hint">Bab ini belum punya TP. Tambahkan di tab “Bab &amp; TP”.</span>'):'<span class="hint">Pilih Bab terlebih dahulu.</span>';
+}
+$('#fBab').onchange=()=>{curTp=new Set();renderTpBoxes()};
+$('#fTp').addEventListener('change',e=>{if(e.target.type==='checkbox'){e.target.checked?curTp.add(e.target.value):curTp.delete(e.target.value)}});
+function openEntry(id,seed){
+ const f=$('#jForm');editingId=id;
+ const e=id?S.jurnal.find(j=>j.id===id):(seed||{tanggal:todayStr(),kelas:kelasList()[0]||'',jp:2,status:'Terlaksana'});
+ $('#dlgTitle').textContent=id?'Ubah Entri Jurnal':'Entri Jurnal Baru';
+ $('#jDelete').hidden=!id;
+ $('#fBab').innerHTML='<option value="">— pilih Bab —</option>'+babSorted().map(b=>`<option value="${b.id}">Bab ${esc(b.no)} — ${esc(b.judul)}</option>`).join('');
+ f.elements.status.innerHTML=STATUS.map(s=>`<option>${s}</option>`).join('');
+ ['tanggal','kelas','jamKe','jp','babId','status','materi','pendahuluan','inti','penutup','metode','media','hadir','sakit','izin','alpa','refleksi'].forEach(k=>f.elements[k].value=e[k]??'');
+ curTp=new Set(e.tpIds||[]);renderTpBoxes();curAbsen={...(e.absen||{})};curNew=!id;renderAbsen();$('#dlg').showModal();
+}
+$$('[data-close]').forEach(b=>b.onclick=()=>$('#dlg').close());
+$('#jDelete').onclick=()=>{if(editingId&&confirm('Hapus entri jurnal ini?')){S.jurnal=S.jurnal.filter(j=>j.id!==editingId);persist();$('#dlg').close();renderJurnal();toast('Entri dihapus')}};
+$('#jForm').onsubmit=ev=>{ev.preventDefault();
+ const fd=Object.fromEntries(new FormData(ev.target));
+ const o={id:editingId||uid(),tanggal:fd.tanggal,kelas:fd.kelas.trim(),jamKe:fd.jamKe.trim(),jp:num(fd.jp),babId:fd.babId,tpIds:[...curTp],materi:fd.materi,pendahuluan:fd.pendahuluan,inti:fd.inti,penutup:fd.penutup,metode:fd.metode,media:fd.media,hadir:fd.hadir===''?'':num(fd.hadir),sakit:fd.sakit===''?'':num(fd.sakit),izin:fd.izin===''?'':num(fd.izin),alpa:fd.alpa===''?'':num(fd.alpa),status:fd.status,refleksi:fd.refleksi,absen:{}};applyAbsen(o);
+ const i=S.jurnal.findIndex(j=>j.id===o.id);i>=0?S.jurnal[i]=o:S.jurnal.push(o);
+ persist();$('#dlg').close();renderJurnal();toast('Entri tersimpan ✓')};
+
+/* ---------- sinkronisasi ---------- */
+function renderSync(){const c=cfg();$('#cfgUrl').value=c.url;$('#cfgToken').value=c.token;$('#cfgAuto').checked=!!c.auto}
+$('#cfgSave').onclick=()=>{localStorage.setItem(CFG,JSON.stringify({url:$('#cfgUrl').value.trim(),token:$('#cfgToken').value,auto:$('#cfgAuto').checked}));badge();toast('Pengaturan disimpan')};
+async function api(method,payload){
+ const c=cfg();if(!c.url)throw new Error('URL Web App belum diisi di tab Sinkronisasi');
+ let r;
+ try{
+  if(method==='GET'){const u=new URL(c.url);u.searchParams.set('action',payload.action);u.searchParams.set('token',c.token||'');r=await fetch(u)}
+  else r=await fetch(c.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...payload,token:c.token||''})});
+ }catch(e){throw new Error('Tidak bisa terhubung. Periksa URL dan pastikan akses Web App = “Siapa saja”.')}
+ let j;try{j=await r.json()}catch(e){throw new Error('Respons tidak valid. Pastikan URL berakhiran /exec dan sudah di-deploy.')}
+ if(!j.ok)throw new Error(j.error||'Gagal');return j}
+$('#cfgTest').onclick=async()=>{$('#cfgSave').click();try{const r=await api('GET',{action:'ping'});toast('Terhubung ke: '+r.sheet)}catch(e){toast(e.message,'bad')}};
+async function push(manual){if(syncing)return;syncing=true;badge('Menyinkronkan…','busy');
+ try{await api('POST',{action:'save',data:S});dirty=false;lastSync=new Date();badge();if(manual)toast('Tersimpan ke Google Sheets ✓')}
+ catch(e){badge('Gagal sinkron','bad');toast(e.message,'bad')}finally{syncing=false}}
+$('#btnPush').onclick=()=>push(true);
+$('#btnPull').onclick=async()=>{if(!confirm('Data di browser ini akan DIGANTI dengan data dari Google Sheets. Lanjutkan?'))return;
+ syncing=true;badge('Memuat…','busy');
+ try{const r=await api('GET',{action:'load'});S=normalize(r.data);localStorage.setItem(STORE,JSON.stringify(S));dirty=false;lastSync=new Date();badge();refresh();toast('Data dimuat dari Google Sheets ✓')}
+ catch(e){badge();toast(e.message,'bad')}finally{syncing=false}};
+
+/* ---------- cadangan & contoh ---------- */
+$('#btnExport').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,2)],{type:'application/json'}));a.download=`jurnal-mengajar-${todayStr()}.json`;a.click()};
+$('#fileImport').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!d.identitas)throw 0;if(!confirm('Impor akan mengganti data lokal. Lanjutkan?'))return;S=normalize(d);persist();refresh();toast('Cadangan diimpor ✓')}catch(x){toast('File cadangan tidak valid','bad')}e.target.value=''};
+$('#btnReset').onclick=()=>{if(confirm('Hapus SEMUA data lokal di browser ini? (Data di Google Sheets tidak terhapus)')){S=blank();persist();refresh();toast('Data lokal dihapus')}};
+$('#btnSample').onclick=()=>{if((S.bab.length||S.jurnal.length)&&!confirm('Contoh data akan menimpa data lokal. Lanjutkan?'))return;
+ const b1=uid(),b2=uid(),t1=uid(),t2=uid(),t3=uid(),s1=uid(),s2=uid(),s3=uid();
+ S=normalize({identitas:{sekolah:'SMA Contoh',guru:'Nama Guru',nip:'',mapel:'Bahasa Inggris',kelas:'X-1, X-2',fase:'E',semester:'Ganjil',tahunAjaran:'2026/2027',kepsek:'',nipKepsek:''},
+  bab:[{id:b1,no:1,judul:'Introducing Myself',jp:8},{id:b2,no:2,judul:'Daily Routines',jp:8}],
+  tp:[{id:t1,babId:b1,kode:'1.1',deskripsi:'Peserta didik mampu memperkenalkan diri secara lisan.'},{id:t2,babId:b1,kode:'1.2',deskripsi:'Peserta didik mampu menulis paragraf perkenalan diri.'},{id:t3,babId:b2,kode:'2.1',deskripsi:'Peserta didik mampu menceritakan rutinitas harian.'}],
+  jurnal:[{id:uid(),tanggal:todayStr(),kelas:'X-1',jamKe:'1-2',jp:2,babId:b1,tpIds:[t1],materi:'Self-introduction',pendahuluan:'Salam, doa, apersepsi.',inti:'Praktik berpasangan memperkenalkan diri.',penutup:'Refleksi dan kesimpulan.',metode:'Pembelajaran kooperatif',media:'Slide, kartu nama',hadir:2,sakit:1,izin:0,alpa:0,absen:{[s1]:'H',[s2]:'H',[s3]:'S'},status:'Terlaksana',refleksi:'Siswa antusias.'}],
+  siswa:[{id:s1,kelas:'X-1',nama:'Budi Santoso',nis:'12345',jk:'L'},{id:s2,kelas:'X-1',nama:'Siti Aminah',nis:'12346',jk:'P'},{id:s3,kelas:'X-1',nama:'Made Wirawan',nis:'12347',jk:'L'}]});
+ persist();refresh();toast('Contoh data dimuat')};
+
+/*ZIP-START*/
+async function unzip(buf){
+ const u8=new Uint8Array(buf),dv=new DataView(buf);
+ let e=u8.length-22;while(e>=0&&dv.getUint32(e,true)!==0x06054b50)e--;
+ if(e<0)throw new Error('File bukan .xlsx/.docx yang valid');
+ const cnt=dv.getUint16(e+10,true);let p=dv.getUint32(e+16,true);
+ const files={},td=new TextDecoder();
+ for(let i=0;i<cnt;i++){
+  if(dv.getUint32(p,true)!==0x02014b50)break;
+  const method=dv.getUint16(p+10,true),csize=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),xl=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),lho=dv.getUint32(p+42,true);
+  files[td.decode(u8.subarray(p+46,p+46+nl))]={method,csize,lho};
+  p+=46+nl+xl+cl;
+ }
+ async function read(name){
+  const f=files[name];if(!f)return null;
+  const start=f.lho+30+dv.getUint16(f.lho+26,true)+dv.getUint16(f.lho+28,true);
+  const data=u8.subarray(start,start+f.csize);
+  if(f.method===0)return data;
+  const stream=new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+  return new Uint8Array(await new Response(stream).arrayBuffer());
+ }
+ return {names:Object.keys(files),read};
+}
+const crcT=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc32(u){let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=crcT[(c^u[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0}
+function makeZip(files,mime){
+ const enc=new TextEncoder(),parts=[],cen=[];let off=0,n=0;
+ for(const [name,txt] of Object.entries(files)){
+  const nb=enc.encode(name),d=enc.encode(txt),crc=crc32(d);
+  const lh=new DataView(new ArrayBuffer(30));
+  lh.setUint32(0,0x04034b50,true);lh.setUint16(4,20,true);lh.setUint16(6,0x0800,true);lh.setUint32(14,crc,true);lh.setUint32(18,d.length,true);lh.setUint32(22,d.length,true);lh.setUint16(26,nb.length,true);
+  parts.push(lh.buffer,nb,d);
+  const ch=new DataView(new ArrayBuffer(46));
+  ch.setUint32(0,0x02014b50,true);ch.setUint16(4,20,true);ch.setUint16(6,20,true);ch.setUint16(8,0x0800,true);ch.setUint32(16,crc,true);ch.setUint32(20,d.length,true);ch.setUint32(24,d.length,true);ch.setUint16(28,nb.length,true);ch.setUint32(42,off,true);
+  cen.push(ch.buffer,nb);off+=30+nb.length+d.length;n++;
+ }
+ const csz=cen.reduce((a,b)=>a+b.byteLength,0);
+ const e=new DataView(new ArrayBuffer(22));
+ e.setUint32(0,0x06054b50,true);e.setUint16(8,n,true);e.setUint16(10,n,true);e.setUint32(12,csz,true);e.setUint32(16,off,true);
+ return new Blob([...parts,...cen,e.buffer],{type:mime||'application/zip'});
+}
+function xlsxBlob(rows,widths){
+ const L=i=>String.fromCharCode(65+i),X=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+ const H='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',R='http://schemas.openxmlformats.org/officeDocument/2006/relationships',P='http://schemas.openxmlformats.org/package/2006/relationships';
+ const sheet=H+'<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><cols>'+widths.map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join('')+'</cols><sheetData>'+rows.map((r,ri)=>`<row r="${ri+1}">`+r.map((c,ci)=>`<c r="${L(ci)}${ri+1}" t="inlineStr"><is><t>${X(c)}</t></is></c>`).join('')+'</row>').join('')+'</sheetData></worksheet>';
+ return makeZip({
+  '[Content_Types].xml':H+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>',
+  '_rels/.rels':H+`<Relationships xmlns="${P}"><Relationship Id="rId1" Type="${R}/officeDocument" Target="xl/workbook.xml"/></Relationships>`,
+  'xl/workbook.xml':H+`<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="${R}"><sheets><sheet name="Siswa" sheetId="1" r:id="rId1"/></sheets></workbook>`,
+  'xl/_rels/workbook.xml.rels':H+`<Relationships xmlns="${P}"><Relationship Id="rId1" Type="${R}/worksheet" Target="worksheets/sheet1.xml"/></Relationships>`,
+  'xl/worksheets/sheet1.xml':sheet
+ },'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+}
+/*ZIP-END*/
+
+/* ===== Pembaca file: xlsx / docx / csv / teks ===== */
+const tags=(n,x)=>[...n.getElementsByTagNameNS('*',x)];
+const xml=s=>new DOMParser().parseFromString(s,'application/xml');
+async function xlsxRows(buf){
+ const z=await unzip(buf),td=new TextDecoder();
+ let ss=[];const sst=await z.read('xl/sharedStrings.xml');
+ if(sst)ss=tags(xml(td.decode(sst)),'si').map(si=>tags(si,'t').map(t=>t.textContent).join(''));
+ const names=z.names.filter(n=>/^xl\/worksheets\/sheet\d+\.xml$/.test(n)).sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
+ if(!names.length)throw new Error('Sheet tidak ditemukan di file Excel');
+ const doc=xml(td.decode(await z.read(names[0]))),rows=[];
+ for(const r of tags(doc,'row')){
+  const row=[];
+  for(const c of tags(r,'c')){
+   const m=(c.getAttribute('r')||'').match(/^([A-Z]+)/);
+   const ci=m?[...m[1]].reduce((a,ch)=>a*26+ch.charCodeAt(0)-64,0)-1:row.length;
+   const t=c.getAttribute('t'),v=tags(c,'v')[0];let val='';
+   if(t==='s')val=ss[Number(v&&v.textContent)]??'';
+   else if(t==='inlineStr')val=tags(c,'t').map(x=>x.textContent).join('');
+   else val=v?v.textContent:'';
+   row[ci]=val;
+  }
+  rows.push(Array.from(row,x=>x??''));
+ }
+ return rows;
+}
+async function docxRows(buf){
+ const z=await unzip(buf),x=await z.read('word/document.xml');
+ if(!x)throw new Error('Dokumen Word tidak valid');
+ const doc=xml(new TextDecoder().decode(x));
+ const pt=n=>{let s='';for(const c of n.childNodes){if(c.nodeType!==1)continue;const ln=c.localName;if(ln==='t')s+=c.textContent;else if(ln==='tab')s+='\t';else if(ln==='br'||ln==='cr')s+=' ';else s+=pt(c)}return s};
+ const trs=tags(doc,'tr');
+ if(trs.length)return trs.map(tr=>[...tr.childNodes].filter(c=>c.localName==='tc').map(tc=>tags(tc,'p').map(pt).join(' ').trim()));
+ return tags(doc,'p').map(p=>pt(p).split('\t'));
+}
+function csvRows(t){
+ t=t.replace(/^﻿/,'');const first=t.split(/\r?\n/)[0]||'';
+ const d=[';','\t',','].map(c=>[c,first.split(c).length]).sort((a,b)=>b[1]-a[1])[0],del=d[1]>1?d[0]:',';
+ const rows=[];let row=[],cell='',q=false;
+ for(let i=0;i<t.length;i++){const ch=t[i];
+  if(q){if(ch==='"'){if(t[i+1]==='"'){cell+='"';i++}else q=false}else cell+=ch}
+  else if(ch==='"')q=true;
+  else if(ch===del){row.push(cell);cell=''}
+  else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&t[i+1]==='\n')i++;row.push(cell);rows.push(row);row=[];cell=''}
+  else cell+=ch}
+ if(cell||row.length){row.push(cell);rows.push(row)}
+ return rows;
+}
+const pasteRows=t=>t.split(/\r?\n/).map(l=>l.trim()?(l.includes('\t')?l.split('\t'):l.includes(';')?l.split(';'):[l]):null).filter(Boolean);
+async function readFileRows(f){
+ const n=f.name.toLowerCase();
+ if(/\.xls[xm]$/.test(n))return xlsxRows(await f.arrayBuffer());
+ if(n.endsWith('.docx'))return docxRows(await f.arrayBuffer());
+ if(/\.(xls|doc)$/.test(n))throw new Error('Format lama (.xls/.doc) tidak didukung. Simpan ulang sebagai .xlsx/.docx, atau salin lalu tempel daftarnya.');
+ if(n.endsWith('.csv'))return csvRows(await f.text());
+ return pasteRows(await f.text());
+}
+function parseTable(rows){
+ rows=rows.map(r=>r.map(c=>String(c??'').trim())).filter(r=>r.some(Boolean));
+ if(!rows.length)return [];
+ let map=null;const hdr=rows[0].map(c=>c.toLowerCase());
+ if(hdr.some(c=>/nama|^name/.test(c))){
+  map={nama:hdr.findIndex(c=>/nama|^name/.test(c)),nis:hdr.findIndex(c=>/^(nis|nisn|no\.? ?induk)/.test(c)),jk:hdr.findIndex(c=>/^(l\/p|jk|jenis kelamin|gender|sex)/.test(c))};
+  rows=rows.slice(1);
+ }
+ const out=[];
+ for(const r of rows){
+  let nama='',nis='',jk='';
+  if(map){nama=r[map.nama]||'';nis=map.nis>=0?r[map.nis]||'':'';jk=map.jk>=0?r[map.jk]||'':''}
+  else for(const c of r){
+   if(!c)continue;
+   if(/^(l|p|laki[- ]?laki|perempuan|pria|wanita)$/i.test(c)){if(!jk)jk=c;continue}
+   if(/^\d+$/.test(c)){if(c.length>=4&&!nis)nis=c;continue}
+   if(!nama&&/[A-Za-zÀ-ÿ]/.test(c))nama=c;
+  }
+  nama=nama.replace(/^\s*\d+\s*[.)\-:]\s*/,'').replace(/\s+/g,' ').trim();
+  jk=/^(l|laki|pria)/i.test(jk)?'L':/^(p|perempuan|wanita)/i.test(jk)?'P':'';
+  if(nama)out.push({nama,nis:nis.replace(/\.0$/,''),jk});
+ }
+ return out;
+}
+
+/* ===== Siswa & kehadiran ===== */
+let curAbsen={},curNew=false,sKelas=localStorage.getItem('jm:kelas')||'',sView='daftar',dragSid=null,impRows=[],impFinal=[];
+const rosterOf=k=>S.siswa.filter(s=>s.kelas===k);
+const allKelas=()=>[...new Set([...kelasList(),...S.siswa.map(s=>s.kelas)].filter(Boolean))];
+function updKelasDL(){$('#kelasList').innerHTML=allKelas().map(k=>`<option value="${esc(k)}">`).join('')}
+function counts(abs,ro){const c={hadir:0,sakit:0,izin:0,alpa:0};ro.forEach(s=>{const v=abs[s.id];if(v==='H')c.hadir++;else if(v==='S')c.sakit++;else if(v==='I')c.izin++;else if(v==='A')c.alpa++});return c}
+function recount(j){const ro=rosterOf(j.kelas);if(ro.length&&j.absen&&Object.keys(j.absen).length)Object.assign(j,counts(j.absen,ro))}
+function removeStudents(ids){const set=new Set(ids);S.siswa=S.siswa.filter(s=>!set.has(s.id));S.jurnal.forEach(j=>{if(j.absen)ids.forEach(i=>delete j.absen[i]);recount(j)});persist()}
+
+/* -- daftar hadir di modal jurnal -- */
+const kelasNow=()=>$('#jForm').elements.kelas.value.trim();
+const abActive=()=>curNew||Object.keys(curAbsen).length>0;
+function updCounts(ro){const c=counts(curAbsen,ro),f=$('#jForm');['hadir','sakit','izin','alpa'].forEach(n=>{f.elements[n].value=c[n];f.elements[n].disabled=true})}
+function renderAbsen(){
+ const f=$('#jForm'),k=kelasNow(),ro=rosterOf(k),box=$('#absenBox');
+ if(!ro.length){
+  box.innerHTML=`<div class="hint" style="padding:8px">Belum ada daftar siswa untuk kelas “${esc(k)||'—'}”. Tambahkan di tab Siswa &amp; Kehadiran, atau isi jumlah kehadiran manual di bawah.</div>`;
+  ['hadir','sakit','izin','alpa'].forEach(n=>f.elements[n].disabled=false);$('#absenTools').hidden=true;return;
+ }
+ $('#absenTools').hidden=false;
+ if(curNew)ro.forEach(s=>{if(!curAbsen[s.id])curAbsen[s.id]='H'});
+ box.innerHTML=ro.map((s,i)=>`<div class="ab" data-sid="${s.id}"><span class="no">${i+1}</span><span class="nm">${esc(s.nama)}</span><span class="seg">${['H','S','I','A'].map(c=>`<button type="button" class="c${c}${curAbsen[s.id]===c?' on':''}" data-c="${c}">${c}</button>`).join('')}</span></div>`).join('');
+ if(abActive())updCounts(ro);else['hadir','sakit','izin','alpa'].forEach(n=>f.elements[n].disabled=false);
+}
+function applyAbsen(o){
+ const old=editingId?S.jurnal.find(j=>j.id===editingId):null;
+ if(old&&old.absen)o.absen={...old.absen};
+ const ro=rosterOf(o.kelas);if(!ro.length||!abActive())return;
+ o.absen={};ro.forEach(s=>{if(curAbsen[s.id])o.absen[s.id]=curAbsen[s.id]});
+ Object.assign(o,counts(o.absen,ro));
+}
+$('#absenBox').addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(!b)return;const row=b.closest('.ab');curAbsen[row.dataset.sid]=b.dataset.c;$$('button',row).forEach(x=>x.classList.toggle('on',x===b));updCounts(rosterOf(kelasNow()))});
+$('#absAll').onclick=()=>{rosterOf(kelasNow()).forEach(s=>curAbsen[s.id]='H');renderAbsen()};
+$('#jForm').elements.kelas.addEventListener('input',renderAbsen);
+
+/* -- tab Siswa -- */
+function renderSiswa(){
+ updKelasDL();const ks=allKelas();if(!ks.includes(sKelas))sKelas=ks[0]||'';
+ $('#sKelas').innerHTML=ks.length?ks.map(k=>`<option value="${esc(k)}"${k===sKelas?' selected':''}>${esc(k)}</option>`).join(''):'<option value="">(belum ada kelas)</option>';
+ $$('#sView button').forEach(b=>b.classList.toggle('primary',b.dataset.v===sView));
+ $('#sDaftar').hidden=sView!=='daftar';$('#sRekap').hidden=sView!=='rekap';
+ const i=S.identitas;
+ $('#printSiswa').innerHTML=`<h2>${sView==='rekap'?'REKAP KEHADIRAN SISWA':'DAFTAR SISWA'} — Kelas ${esc(sKelas)}</h2><div>${esc(i.sekolah)} · ${esc(i.mapel)} · ${esc(i.guru)} · Semester ${esc(i.semester)} ${esc(i.tahunAjaran)}</div>`;
+ sView==='daftar'?renderRoster():renderRekap();
+}
+function renderRoster(){
+ const ro=rosterOf(sKelas);
+ $('#rBody').innerHTML=ro.length?ro.map((s,i)=>`<tr data-sid="${s.id}"><td class="h" draggable="true" title="Seret untuk menggeser">⋮⋮</td><td>${i+1}</td><td><input data-f="nis" value="${esc(s.nis)}" placeholder="NIS"></td><td><input data-f="nama" value="${esc(s.nama)}" placeholder="Nama siswa"></td><td><select data-f="jk"><option value="">–</option><option${s.jk==='L'?' selected':''}>L</option><option${s.jk==='P'?' selected':''}>P</option></select></td><td class="act"><button class="btn ghost sm" data-act="up" title="Naikkan"${i?'':' disabled'}>▲</button><button class="btn ghost sm" data-act="down" title="Turunkan"${i<ro.length-1?'':' disabled'}>▼</button><button class="btn ghost sm" data-act="del" title="Hapus">✕</button></td></tr>`).join('')
+  :`<tr><td colspan="6" class="empty">${sKelas?'Belum ada siswa. Klik “+ Tambah Siswa” atau “Import”.':'Belum ada kelas. Klik “+ Kelas” di kanan atas.'}</td></tr>`;
+ const L=ro.filter(s=>s.jk==='L').length,P=ro.filter(s=>s.jk==='P').length;
+ $('#rCount').textContent=`${ro.length} siswa`+(L||P?` · L ${L} · P ${P}`:'');
+}
+function renderRekap(){
+ const ro=rosterOf(sKelas),w=$('#rWrap');
+ const ms=S.jurnal.filter(j=>j.kelas===sKelas&&j.status==='Terlaksana').sort((a,b)=>a.tanggal.localeCompare(b.tanggal)||String(a.jamKe).localeCompare(String(b.jamKe)));
+ if(!ro.length){w.innerHTML='<div class="empty">Belum ada siswa di kelas ini.</div>';return}
+ if(!ms.length){w.innerHTML='<div class="empty">Belum ada pertemuan berstatus “Terlaksana” untuk kelas ini. Catat kehadiran lewat tab Jurnal Harian.</div>';return}
+ const dl=t=>dateObj(t).toLocaleDateString('id-ID',{day:'2-digit',month:'2-digit'});
+ let h=`<table class="rk"><thead><tr><th>No</th><th class="nm">Nama</th>${ms.map(j=>`<th title="${esc(fmtDate(j.tanggal)+' — '+(j.materi||''))}">${dl(j.tanggal)}</th>`).join('')}<th>H</th><th>S</th><th>I</th><th>A</th><th>% Hadir</th></tr></thead><tbody>`;
+ ro.forEach((s,i)=>{
+  const c={H:0,S:0,I:0,A:0};let n=0;
+  const cells=ms.map(j=>{const v=(j.absen||{})[s.id]||'';if(v){c[v]++;n++}return `<td class="cell c${v}" data-j="${j.id}" data-s="${s.id}">${v||'·'}</td>`}).join('');
+  h+=`<tr><td>${i+1}</td><td class="nm">${esc(s.nama)}</td>${cells}<td>${c.H}</td><td>${c.S}</td><td>${c.I}</td><td>${c.A}</td><td><b>${n?Math.round(c.H/n*100)+'%':'–'}</b></td></tr>`;
+ });
+ h+=`<tr><td></td><td class="nm"><b>Hadir / tercatat</b></td>${ms.map(j=>{const c=counts(j.absen||{},ro),t=c.hadir+c.sakit+c.izin+c.alpa;return `<td><small>${t?c.hadir+'/'+t:'–'}</small></td>`}).join('')}<td colspan="5"></td></tr></tbody></table>`;
+ w.innerHTML=h;
+}
+$('#rWrap').addEventListener('click',e=>{
+ const c=e.target.closest('.cell');if(!c)return;
+ const j=S.jurnal.find(x=>x.id===c.dataset.j);if(!j)return;
+ j.absen=j.absen||{};const o=['H','S','I','A'];
+ j.absen[c.dataset.s]=o[(o.indexOf(j.absen[c.dataset.s])+1)%4];
+ recount(j);persist();renderRekap();
+});
+function addStudent(after){
+ if(!sKelas){toast('Tambahkan kelas terlebih dahulu','bad');return}
+ const n={id:uid(),nama:'',nis:'',jk:'',kelas:sKelas};
+ if(after){const i=S.siswa.findIndex(x=>x.id===after);S.siswa.splice(i+1,0,n)}else S.siswa.push(n);
+ persist();renderRoster();const el=$(`#rBody tr[data-sid="${n.id}"] [data-f="nama"]`);if(el)el.focus();
+}
+function moveTo(a,b){
+ const ro=rosterOf(sKelas),fi=ro.findIndex(s=>s.id===a),ti=ro.findIndex(s=>s.id===b);
+ if(fi<0||ti<0||fi===ti)return;
+ const [m]=ro.splice(fi,1);ro.splice(ti,0,m);
+ S.siswa=[...S.siswa.filter(s=>s.kelas!==sKelas),...ro];persist();renderRoster();
+}
+function moveBy(sid,d){const ro=rosterOf(sKelas),i=ro.findIndex(s=>s.id===sid),t=i+d;if(t>=0&&t<ro.length)moveTo(sid,ro[t].id)}
+const rb=$('#rBody');
+rb.addEventListener('input',e=>{const t=e.target,f=t.dataset.f;if(!f)return;const o=S.siswa.find(x=>x.id===t.closest('tr').dataset.sid);if(o){o[f]=t.value;persist()}});
+rb.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset.f==='nama'){e.preventDefault();addStudent(e.target.closest('tr').dataset.sid)}});
+rb.addEventListener('click',e=>{
+ const a=e.target.closest('[data-act]');if(!a)return;const sid=a.closest('tr').dataset.sid;
+ if(a.dataset.act==='up')moveBy(sid,-1);
+ if(a.dataset.act==='down')moveBy(sid,1);
+ if(a.dataset.act==='del'){const s=S.siswa.find(x=>x.id===sid);if(confirm(`Hapus ${s.nama||'siswa ini'} dari daftar? Data kehadirannya juga dihapus.`)){removeStudents([sid]);renderRoster()}}
+});
+rb.addEventListener('dragstart',e=>{const h=e.target.closest('.h');if(!h){e.preventDefault();return}const tr=h.closest('tr');dragSid=tr.dataset.sid;tr.classList.add('dragging');e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',dragSid);e.dataTransfer.setDragImage(tr,10,10)});
+rb.addEventListener('dragover',e=>{const tr=e.target.closest('tr');if(!tr||!dragSid)return;e.preventDefault();$$('tr.over',rb).forEach(x=>x.classList.remove('over'));tr.classList.add('over')});
+rb.addEventListener('drop',e=>{e.preventDefault();const tr=e.target.closest('tr');if(tr&&dragSid){const d=dragSid;dragSid=null;moveTo(d,tr.dataset.sid)}});
+rb.addEventListener('dragend',()=>{dragSid=null;$$('tr',rb).forEach(x=>x.classList.remove('over','dragging'))});
+$('#btnSAdd').onclick=()=>addStudent(null);
+$('#sKelas').onchange=e=>{sKelas=e.target.value;localStorage.setItem('jm:kelas',sKelas);renderSiswa()};
+$('#sAddKelas').onclick=()=>{
+ const k=(prompt('Nama kelas baru (mis. X-3):')||'').trim();if(!k)return;
+ if(!allKelas().includes(k)){S.identitas.kelas=[...kelasList(),k].join(', ');persist()}
+ sKelas=k;localStorage.setItem('jm:kelas',k);updSub();renderSiswa();
+};
+$('#sView').onclick=e=>{const b=e.target.closest('button');if(!b)return;sView=b.dataset.v;renderSiswa()};
+$('#btnSPrint').onclick=()=>window.print();$('#btnRPrint').onclick=()=>window.print();
+$('#btnSClear').onclick=()=>{const ro=rosterOf(sKelas);if(ro.length&&confirm(`Hapus SEMUA ${ro.length} siswa kelas ${sKelas} beserta data kehadirannya?`)){removeStudents(ro.map(s=>s.id));renderRoster()}};
+
+/* -- import -- */
+function renderPrev(){
+ const k=$('#impKelas').value.trim(),mode=$('#impMode').value;let rows=impRows,dup=0;
+ if(mode==='add'){const ex=new Set(rosterOf(k).map(s=>s.nama.toLowerCase())),seen=new Set();rows=impRows.filter(r=>{const n=r.nama.toLowerCase();if(ex.has(n)||seen.has(n)){dup++;return false}seen.add(n);return true})}
+ impFinal=rows;
+ $('#impPrev').innerHTML=impRows.length?`<b>${rows.length} siswa akan diimpor</b>${dup?` · ${dup} nama yang sudah ada dilewati`:''}<div class="tablewrap" style="max-height:220px;overflow:auto;margin-top:6px"><table><thead><tr><th>No</th><th>Nama</th><th>NIS</th><th>L/P</th></tr></thead><tbody>${rows.slice(0,60).map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.nama)}</td><td>${esc(r.nis)}</td><td>${esc(r.jk)}</td></tr>`).join('')}</tbody></table></div>${rows.length>60?`<div>… dan ${rows.length-60} lainnya</div>`:''}`:'Belum ada data terbaca. Pilih file atau tempel daftar nama.';
+ $('#impGo').disabled=!rows.length||!k;
+}
+$('#btnImport').onclick=()=>{$('#impKelas').value=sKelas;$('#impFile').value='';$('#impText').value='';impRows=[];renderPrev();$('#dlgImp').showModal()};
+$$('[data-closeimp]').forEach(b=>b.onclick=()=>$('#dlgImp').close());
+$('#impFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;$('#impText').value='';
+ try{impRows=parseTable(await readFileRows(f));if(!impRows.length)toast('Tidak ada nama yang terbaca di file ini','bad')}catch(err){impRows=[];toast(err.message||'Gagal membaca file','bad')}
+ renderPrev()};
+$('#impText').oninput=e=>{$('#impFile').value='';impRows=parseTable(pasteRows(e.target.value));renderPrev()};
+$('#impKelas').oninput=renderPrev;$('#impMode').onchange=renderPrev;
+$('#impGo').onclick=()=>{
+ const k=$('#impKelas').value.trim(),mode=$('#impMode').value;if(!k||!impFinal.length)return;
+ const old=rosterOf(k);
+ if(mode==='replace'&&old.length){if(!confirm(`Daftar siswa kelas ${k} akan diganti: ${old.length} siswa lama dihapus beserta data kehadirannya. Lanjutkan?`))return;removeStudents(old.map(s=>s.id))}
+ impFinal.forEach(r=>S.siswa.push({id:uid(),kelas:k,nama:r.nama,nis:r.nis,jk:r.jk}));
+ if(!kelasList().includes(k))S.identitas.kelas=[...kelasList(),k].join(', ');
+ const n=impFinal.length;sKelas=k;sView='daftar';localStorage.setItem('jm:kelas',k);persist();
+ $('#dlgImp').close();updSub();show('siswa');toast(`${n} siswa berhasil diimpor ✓`);
+};
+$('#btnTpl').onclick=()=>{
+ const b=xlsxBlob([['No','Nama','NIS','L/P'],['1','Budi Santoso','12345','L'],['2','Siti Aminah','12346','P']],[6,34,14,8]);
+ const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='Template-Daftar-Siswa.xlsx';a.click();
+};
+
+window.addEventListener('beforeunload',e=>{if(dirty&&cfg().url&&cfg().auto){e.preventDefault();e.returnValue=''}});
+refresh();badge();
+</script>
+</body>
+</html>
